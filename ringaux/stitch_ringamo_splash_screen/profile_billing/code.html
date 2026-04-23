@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile &amp; Billing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#26e38e",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#11211a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e1b15] dark:text-white min-h-screen">
+<div class="max-w-md mx-auto min-h-screen flex flex-col bg-background-light dark:bg-background-dark">
+<!-- TopAppBar -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-[#0e1b15] dark:text-white flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-[#0e1b15] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Profile &amp; Billing</h2>
+</div>
+<div class="flex-1 overflow-y-auto pb-10">
+<!-- Account Section -->
+<div class="mt-4">
+<h3 class="text-[#0e1b15]/60 dark:text-white/60 text-xs font-bold leading-tight tracking-[0.05em] px-4 pb-2 pt-4 uppercase">Account Details</h3>
+<!-- Profile ListItem -->
+<div class="flex items-center gap-4 px-4 min-h-[72px] py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border border-black/5" data-alt="Portrait of a smiling South African man" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAcWHhAJ6UvgDagowjJCEbiuSRXuJ7Izqi0y0hOAWvIlFqREXFuYByr7JHUACqJzSfEXEdefEfICdzJ4YjFcwkpg-wl3-HfYOpnXFUws_vWWoo5gvJqIFp4WreYdCmWjHwwuv4XTpKO55gz6gUqq8Yscrx9wdZbYGi0KCDAmVh-u1HbQiOGfIRDZq3o1XYQuRRfTA4aW4xxoSwpRYuT062Ry4W26vGgiVvafsgQtazh3Wv-ui33yrxlxt7VBupBe14k6FGh3HP_jw");'>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#0e1b15] dark:text-white text-base font-semibold leading-normal line-clamp-1">Thabo Mokoena</p>
+<p class="text-[#4f9676] dark:text-primary text-sm font-normal leading-normal line-clamp-2">thabo.m@example.com</p>
+</div>
+</div>
+<!-- Verified Mobile ListItem -->
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between border-b border-black/5 dark:border-white/5 mx-4">
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal flex-1 truncate">Verified Mobile</p>
+<div class="shrink-0">
+<p class="text-[#0e1b15] dark:text-white text-sm font-normal leading-normal">+27 82 123 4567</p>
+</div>
+</div>
+</div>
+<!-- Virtual Number Section -->
+<div class="mt-6">
+<h3 class="text-[#0e1b15]/60 dark:text-white/60 text-xs font-bold leading-tight tracking-[0.05em] px-4 pb-2 pt-4 uppercase">Active Virtual Number</h3>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between bg-white/50 dark:bg-white/5 mx-4 rounded-xl mt-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">dialpad</span>
+<p class="text-[#0e1b15] dark:text-white text-base font-semibold leading-normal truncate">+27 10 500 8888</p>
+</div>
+<div class="shrink-0 bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Active</div>
+</div>
+</div>
+<!-- Billing Section -->
+<div class="mt-8 px-4">
+<h3 class="text-[#0e1b15]/60 dark:text-white/60 text-xs font-bold leading-tight tracking-[0.05em] pb-2 pt-4 uppercase">Balance &amp; Billing</h3>
+<div class="bg-white dark:bg-[#1a2e25] rounded-2xl p-6 mt-2 shadow-sm border border-black/5 dark:border-white/5">
+<div class="flex flex-col gap-1 mb-6">
+<span class="text-xs text-[#0e1b15]/50 dark:text-white/50 font-medium">Available Balance</span>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-bold text-[#0e1b15] dark:text-white tracking-tight">R 145.20</span>
+<span class="text-sm text-[#4f9676] font-medium">~ 38 Minutes</span>
+</div>
+</div>
+<!-- Buy Minutes Button -->
+<button class="w-full bg-[#0e1b15] dark:bg-white text-primary dark:text-[#0e1b15] font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add_circle</span>
+                        Buy Minutes
+                    </button>
+</div>
+</div>
+<!-- Additional Options -->
+<div class="mt-6">
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between border-b border-black/5 dark:border-white/5 mx-4 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0e1b15]/40 dark:text-white/40">credit_card</span>
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal">Payment Methods</p>
+</div>
+<span class="material-symbols-outlined text-[#0e1b15]/30 dark:text-white/30">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between border-b border-black/5 dark:border-white/5 mx-4 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0e1b15]/40 dark:text-white/40">history</span>
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal">Transaction History</p>
+</div>
+<span class="material-symbols-outlined text-[#0e1b15]/30 dark:text-white/30">chevron_right</span>
+</div>
+<div class="flex items-center gap-4 px-4 min-h-14 justify-between mx-4 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0e1b15]/40 dark:text-white/40">help_outline</span>
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal">Help &amp; Support</p>
+</div>
+<span class="material-symbols-outlined text-[#0e1b15]/30 dark:text-white/30">chevron_right</span>
+</div>
+</div>
+<!-- App Version -->
+<div class="mt-8 text-center">
+<p class="text-[10px] text-[#0e1b15]/30 dark:text-white/20 uppercase tracking-[0.2em] font-medium">App Version 2.4.0 (SA-ZA)</p>
+</div>
+</div>
+</div>
+</body></html>

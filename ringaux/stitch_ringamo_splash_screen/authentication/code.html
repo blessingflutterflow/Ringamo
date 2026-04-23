@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Authentication - Virtual Number App</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#26e38e",
+                        "background-light": "#f7fcfa",
+                        "background-dark": "#11211a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .ios-status-bar {
+            height: 44px;
+        }
+        .ios-home-indicator {
+            height: 34px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e1b15] dark:text-white transition-colors duration-200">
+<!-- Main Container -->
+<div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto overflow-x-hidden border-x border-gray-100 dark:border-gray-800 shadow-sm">
+<!-- iOS Status Bar Spacer -->
+<div class="ios-status-bar w-full"></div>
+<!-- Top App Bar -->
+<div class="flex items-center px-4 py-2 justify-between">
+<button class="text-[#0e1b15] dark:text-white flex size-10 shrink-0 items-center justify-start hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back_ios</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Get Started</h2>
+</div>
+<!-- Content Area -->
+<div class="flex flex-col flex-1 px-6 pt-12">
+<!-- Welcome Text -->
+<div class="mb-10">
+<h1 class="text-3xl font-bold tracking-tight mb-2">Create Account</h1>
+<p class="text-[#4f9676] dark:text-[#26e38e]/70 text-base">Sign up to get your South African virtual number.</p>
+</div>
+<!-- Form Fields -->
+<div class="space-y-6">
+<!-- Full Name Field -->
+<div class="flex flex-col w-full">
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal pb-2">Full Name</p>
+<input class="form-input flex w-full rounded-lg text-[#0e1b15] dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#d0e6dc] dark:border-gray-700 bg-white dark:bg-[#1a2e25] h-14 placeholder:text-[#4f9676]/50 p-4 text-base font-normal leading-normal transition-all" placeholder="John Doe" type="text" value=""/>
+</div>
+<!-- Email Address Field -->
+<div class="flex flex-col w-full">
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal pb-2">Email Address</p>
+<input class="form-input flex w-full rounded-lg text-[#0e1b15] dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#d0e6dc] dark:border-gray-700 bg-white dark:bg-[#1a2e25] h-14 placeholder:text-[#4f9676]/50 p-4 text-base font-normal leading-normal transition-all" placeholder="name@example.com" type="email" value=""/>
+</div>
+<!-- Phone Number Field -->
+<div class="flex flex-col w-full">
+<p class="text-[#0e1b15] dark:text-white text-sm font-medium leading-normal pb-2">Phone Number</p>
+<div class="relative flex items-center">
+<span class="absolute left-4 text-[#0e1b15] dark:text-white font-medium">+27</span>
+<input class="form-input flex w-full rounded-lg text-[#0e1b15] dark:text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#d0e6dc] dark:border-gray-700 bg-white dark:bg-[#1a2e25] h-14 placeholder:text-[#4f9676]/50 pl-14 p-4 text-base font-normal leading-normal transition-all" placeholder="00 000 0000" type="tel" value=""/>
+</div>
+</div>
+</div>
+<!-- Terms Text -->
+<div class="mt-6">
+<p class="text-[#4f9676] text-xs font-normal leading-relaxed text-center">
+                    By signing up, you agree to our 
+                    <a class="underline hover:text-primary" href="#">Terms of Service</a> and 
+                    <a class="underline hover:text-primary" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</div>
+<!-- Sticky Footer CTA -->
+<div class="p-6 mt-auto">
+<button class="w-full bg-[#0e1b15] dark:bg-primary py-4 rounded-xl flex items-center justify-center group transition-transform active:scale-[0.98]">
+<span class="text-primary dark:text-[#0e1b15] text-lg font-bold">Create Virtual Number</span>
+</button>
+<div class="mt-6 text-center">
+<p class="text-sm text-[#4f9676]">
+                    Already have an account? 
+                    <button class="text-[#0e1b15] dark:text-white font-semibold hover:underline">Log In</button>
+</p>
+</div>
+</div>
+<!-- iOS Home Indicator Spacer -->
+<div class="ios-home-indicator w-full"></div>
+</div>
+<!-- Theme Toggle (Floating for Demo) -->
+<button class="fixed bottom-10 right-10 bg-white dark:bg-[#1a2e25] border border-gray-200 dark:border-gray-700 p-3 rounded-full shadow-lg z-50 flex items-center justify-center transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined text-[#0e1b15] dark:text-primary">contrast</span>
+</button>
+</body></html>
