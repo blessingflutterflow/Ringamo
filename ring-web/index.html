@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RingaMo — Pick a number. Start calling.</title>
+  <meta name="description" content="RingaMo is a VoIP platform powered by Twilio. Choose your virtual number, top up in Rands, and make crystal-clear calls to anywhere on earth." />
+  <meta property="og:title" content="RingaMo — Pick a number. Start calling." />
+  <meta property="og:description" content="Crystal-clear VoIP calls powered by Twilio. Your number, your calls, anywhere." />
+  <meta name="theme-color" content="#0B1712" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- WebGL backdrop -->
+  <canvas id="gl"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top" aria-label="RingaMo home">
+      <span class="logo-dot"></span>RingaMo
+    </a>
+    <nav class="nav__links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn--small btn--primary" href="#cta">Get the app</a>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__inner">
+      <p class="hero__eyebrow" data-reveal>
+        <span class="pulse"></span> Powered by Twilio Voice
+      </p>
+      <h1 class="hero__title">
+        <span class="split-line">Your number.</span>
+        <span class="split-line">Your calls.</span>
+        <span class="split-line accent">Anywhere.</span>
+      </h1>
+      <p class="hero__sub" data-reveal>
+        RingaMo gives you a virtual number in seconds. Pick it, top up,
+        and make crystal-clear VoIP calls to any phone on earth —
+        no SIM, no contracts, no surprises.
+      </p>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--primary btn--lg" href="#cta">Start calling free</a>
+        <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="hero__scrollcue" data-reveal>
+      <span></span> scroll
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats">
+    <div class="stats__grid">
+      <div class="stat">
+        <div class="stat__num"><span class="counter" data-to="180" data-suffix="+">0</span></div>
+        <div class="stat__label">countries reachable</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num"><span class="counter" data-to="99.95" data-decimals="2" data-suffix="%">0</span></div>
+        <div class="stat__label">carrier-grade uptime</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num"><span class="counter" data-to="30" data-prefix="&lt;" data-suffix="s">0</span></div>
+        <div class="stat__label">to claim your number</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num"><span class="counter" data-to="0" data-suffix="">HD</span></div>
+        <div class="stat__label">voice on every call</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS (pinned) ============ -->
+  <section class="how" id="how">
+    <div class="how__pin">
+      <div class="how__copy">
+        <p class="kicker">How it works</p>
+        <h2 class="how__heading">Three taps from<br /><em>hello</em>.</h2>
+
+        <div class="how__steps">
+          <div class="how-step" data-step="0">
+            <div class="how-step__index">01</div>
+            <h3>Pick your number</h3>
+            <p>Browse available virtual numbers and claim the one you like. It’s yours instantly — no paperwork, no SIM card.</p>
+          </div>
+          <div class="how-step" data-step="1">
+            <div class="how-step__index">02</div>
+            <h3>Top up in Rands</h3>
+            <p>Load airtime your way, from as little as R50. Your balance converts to minutes transparently and never expires.</p>
+          </div>
+          <div class="how-step" data-step="2">
+            <div class="how-step__index">03</div>
+            <h3>Call anywhere</h3>
+            <p>Dial any mobile or landline worldwide over a secure line. Crystal-clear HD voice, carried by Twilio’s global network.</p>
+          </div>
+        </div>
+
+        <div class="how__progress"><div class="how__progress-bar" id="howProgress"></div></div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="how__device">
+        <div class="phone" id="phone">
+          <div class="phone__notch"></div>
+
+          <!-- Screen 1: pick a number -->
+          <div class="phone__screen is-active" data-screen="0">
+            <p class="ps-title">Choose your number</p>
+            <div class="number-row is-picked"><span class="flag">🇿🇦</span> +27 87 550 1424 <span class="tick">✓</span></div>
+            <div class="number-row"><span class="flag">🇿🇦</span> +27 87 550 8810</div>
+            <div class="number-row"><span class="flag">🇺🇸</span> +1 415 903 7741</div>
+            <div class="number-row"><span class="flag">🇬🇧</span> +44 20 4587 1102</div>
+            <div class="ps-btn">Claim this number</div>
+          </div>
+
+          <!-- Screen 2: top up -->
+          <div class="phone__screen" data-screen="1">
+            <p class="ps-title">Balance</p>
+            <p class="ps-balance">R 145.20</p>
+            <p class="ps-mins">≈ 38 minutes</p>
+            <div class="topup-grid">
+              <div class="topup">R50</div>
+              <div class="topup is-picked">R150</div>
+              <div class="topup">R300</div>
+            </div>
+            <div class="ps-btn">Buy minutes</div>
+          </div>
+
+          <!-- Screen 3: in call -->
+          <div class="phone__screen" data-screen="2">
+            <p class="ps-secure">● SECURE LINE</p>
+            <p class="ps-callee">Naledi M.</p>
+            <p class="ps-timer" id="callTimer">04:18</p>
+            <div class="call-wave">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="call-controls">
+              <div class="cc">🔇</div>
+              <div class="cc cc--end">✕</div>
+              <div class="cc">🔊</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone__glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>No SIM&nbsp;•&nbsp;No contracts&nbsp;•&nbsp;HD voice&nbsp;•&nbsp;Pay as you go&nbsp;•&nbsp;Secure line&nbsp;•&nbsp;Powered by Twilio&nbsp;•&nbsp;</span>
+      <span>No SIM&nbsp;•&nbsp;No contracts&nbsp;•&nbsp;HD voice&nbsp;•&nbsp;Pay as you go&nbsp;•&nbsp;Secure line&nbsp;•&nbsp;Powered by Twilio&nbsp;•&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features" id="features">
+    <p class="kicker" data-reveal>Everything you need</p>
+    <h2 class="section-title" data-reveal>Built for people who<br />actually make calls.</h2>
+
+    <div class="features__grid">
+      <article class="card" data-card>
+        <div class="card__icon">☎️</div>
+        <h3>Smart dialer</h3>
+        <p>A dialpad that feels native — full DTMF support, contact picker, and one-tap redial from your history.</p>
+      </article>
+      <article class="card" data-card>
+        <div class="card__icon">🌍</div>
+        <h3>Global reach</h3>
+        <p>Call mobiles and landlines in 180+ countries over Twilio’s carrier-grade network. Sound local, anywhere.</p>
+      </article>
+      <article class="card" data-card>
+        <div class="card__icon">🔔</div>
+        <h3>Incoming calls too</h3>
+        <p>Your virtual number receives calls. Push notifications ring your phone even when the app is closed.</p>
+      </article>
+      <article class="card" data-card>
+        <div class="card__icon">🧾</div>
+        <h3>Transparent billing</h3>
+        <p>Prepaid balance in Rands, live minute estimates, and a full transaction history. No bill shock — ever.</p>
+      </article>
+      <article class="card" data-card>
+        <div class="card__icon">📓</div>
+        <h3>Recents that work</h3>
+        <p>Filter missed calls, search your history, and see duration and location for every conversation.</p>
+      </article>
+      <article class="card" data-card>
+        <div class="card__icon">⚡</div>
+        <h3>Instant setup</h3>
+        <p>Sign up, claim a number, and place your first call in under a minute. No SIM, no store visits, no waiting.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY ============ -->
+  <section class="security" id="security">
+    <div class="security__inner">
+      <p class="kicker" data-reveal>Security</p>
+      <h2 class="security__title">
+        <span class="split-line">Every call rides a</span>
+        <span class="split-line accent">secure line.</span>
+      </h2>
+      <p class="security__sub" data-reveal>
+        Calls are carried over Twilio’s encrypted infrastructure with
+        token-based authentication on every device. Your conversations
+        stay between you and the person you called.
+      </p>
+      <div class="security__badges" data-reveal>
+        <span class="badge">🔒 Encrypted media</span>
+        <span class="badge">🪪 Token-based auth</span>
+        <span class="badge">🛰 Carrier-grade routing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="pricing" id="pricing">
+    <p class="kicker" data-reveal>Pricing</p>
+    <h2 class="section-title" data-reveal>Pay for minutes.<br />Nothing else.</h2>
+    <p class="pricing__sub" data-reveal>No subscriptions. No hidden fees. Top up when you want — your minutes never expire.</p>
+
+    <div class="pricing__grid">
+      <article class="price-card" data-card>
+        <h3>Starter</h3>
+        <div class="price"><span class="cur">R</span>50</div>
+        <p class="price__note">Perfect for trying RingaMo</p>
+        <ul>
+          <li>Your own virtual number</li>
+          <li>HD voice calls</li>
+          <li>Minutes never expire</li>
+        </ul>
+        <a class="btn btn--ghost" href="#cta">Top up R50</a>
+      </article>
+
+      <article class="price-card price-card--hot" data-card>
+        <div class="price-card__tag">Most popular</div>
+        <h3>Plus</h3>
+        <div class="price"><span class="cur">R</span>150</div>
+        <p class="price__note">For regular callers</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Bonus minutes on top-up</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn btn--primary" href="#cta">Top up R150</a>
+      </article>
+
+      <article class="price-card" data-card>
+        <h3>Pro</h3>
+        <div class="price"><span class="cur">R</span>300</div>
+        <p class="price__note">For heavy international use</p>
+        <ul>
+          <li>Everything in Plus</li>
+          <li>Best effective per-minute rate</li>
+          <li>Multiple numbers (soon)</li>
+        </ul>
+        <a class="btn btn--ghost" href="#cta">Top up R300</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="cta">
+    <h2 class="cta__title">
+      <span class="split-line">Ready when</span>
+      <span class="split-line accent">you are.</span>
+    </h2>
+    <p class="cta__sub" data-reveal>Claim your number and make your first call in under a minute.</p>
+    <div class="cta__actions" data-reveal>
+      <a class="btn btn--primary btn--lg" href="#">Download for Android</a>
+      <a class="btn btn--ghost btn--lg" href="#">iOS coming soon</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <a class="nav__logo" href="#top"><span class="logo-dot"></span>RingaMo</a>
+      <p>VoIP calling, powered by Twilio.</p>
+      <p class="footer__fine">© <span id="year"></span> RingaMo. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
